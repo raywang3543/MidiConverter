@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "midiconverter": {
+      "command": "node",
+      "args": ["/path/to/MidiConverter/mcp/server.mjs"]
+    }
+  }
+}

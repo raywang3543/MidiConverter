@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <main>
+        <section class="card workspace" aria-label="乐谱转换">
+          <div class="source-area" id="sourceArea">
+            <button class="dropzone" id="dropzone" type="button" aria-labelledby="importLabel" aria-describedby="fileFormats">
+              <span class="source-icon" aria-hidden="true">♪</span>
+              <span class="drop-label" id="importLabel">导入乐谱</span>
+              <span class="drop-hint" id="fileFormats">选择文件或拖入此处<br />MusicXML（.xml、.musicxml、.mxl）或 ABC（.abc）</span>
+            </button>
+
+            <div class="file-bar" id="fileBar" hidden>
+              <div class="file-summary">
+                <span class="source-icon" aria-hidden="true">♪</span>
+                <div class="file-text">
+                  <h2 id="scoreTitle"></h2>
+                  <p id="fileName" hidden></p>
+                </div>
+              </div>
+              <div class="file-actions">
+                <button class="quiet-btn" id="changeBtn" type="button">更换乐谱</button>
+                <button class="secondary-btn" id="downloadScoreBtn" type="button" disabled>导出乐谱</button>
+                <button class="primary-btn" id="downloadBtn" type="button" disabled>导出 MIDI</button>
+              </div>
+            </div>
+          </div>
+          <input type="file" id="fileInput" accept=".xml,.musicxml,.mxl,.abc" hidden />
+          <p class="error" id="errorMsg" role="alert" hidden></p>
+          <p class="validation err" id="validationMsg" role="alert" hidden></p>
+
+          <section class="player" id="playerCard" aria-label="试听" hidden>
+            <div class="roll-wrap" aria-hidden="true">
+              <canvas id="rollBase" class="roll-canvas"></canvas>
+              <canvas id="rollPlay" class="roll-canvas roll-overlay"></canvas>
+            </div>
+            <div class="transport">
+              <button class="icon-btn" id="playBtn" type="button" aria-label="播放">
+                <svg id="playIcon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              </button>
+              <button class="icon-btn" id="stopBtn" type="button" aria-label="停止">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M6 6h12v12H6z" /></svg>
+              </button>
+              <span class="time" id="timeNow">0:00</span>
+              <input type="range" id="seek" class="seek" min="0" max="1000" value="0" aria-label="播放进度" />
+              <span class="time" id="timeTotal">0:00</span>
+            </div>
+          </section>
+        </section>
+
+        <details class="card advanced" id="advancedTools" hidden>
+          <summary>进阶工具</summary>
+
+          <div class="advanced-options">
+            <section aria-labelledby="playbackHeading">
+              <h2 id="playbackHeading">试听设置</h2>
+            <div class="settings">
+              <label class="field">
+                <span>倍速</span>
+                <select id="rateSelect">
+                  <option value="0.5">0.5×</option>
+                  <option value="0.75">0.75×</option>
+                  <option value="1" selected>1×</option>
+                  <option value="1.25">1.25×</option>
+                  <option value="1.5">1.5×</option>
+                  <option value="2">2×</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>音色</span>
+                <select id="timbreSelect">
+                  <option value="triangle" selected>柔和钢琴</option>
+                  <option value="sine">圆润</option>
+                  <option value="square">管风琴</option>
+                  <option value="sawtooth">电子</option>
+                </select>
+              </label>
+              <label class="field volume-field">
+                <span>音量</span>
+                <input type="range" id="volume" min="0" max="100" value="75" aria-label="音量" />
+              </label>
+            </div>
+            </section>
+            <section aria-labelledby="infoHeading">
+              <h2 id="infoHeading">乐谱详情</h2>
+              <dl class="info-grid">
+                <div><dt>格式</dt><dd id="infoFormat"></dd></div>
+                <div><dt>声部</dt><dd id="infoParts"></dd></div>
+                <div><dt>小节</dt><dd id="infoMeasures"></dd></div>
+                <div><dt>音符</dt><dd id="infoNotes"></dd></div>
+              </dl>
+            </section>
+          </div>
+          <p class="validation warn" id="validationWarning" hidden></p>
+
+          <section class="editor-card" aria-labelledby="editorHeading">
+            <h2 id="editorHeading">编辑乐谱</h2>
+            <div class="target-bar">
+              <label class="field"><span>声部</span><select id="editPart"></select></label>
+              <label class="field"><span>小节</span><select id="editMeasure"></select></label>
+              <label class="field"><span>音符</span><select id="editNote"></select></label>
+              <label class="field"><span>声部号</span><input id="editVoice" type="text" value="1" size="3" /></label>
+              <label class="field"><span>谱表</span><input id="editStaff" type="number" value="1" min="1" max="8" /></label>
+              <label class="field"><span>位置</span><input id="editPosition" type="number" value="0" min="0" /></label>
+            </div>
+            <div class="pitch-bar">
+              <span class="pitch-label">音高</span>
+              <select id="editStep" aria-label="音级">
+                <option>C</option><option>D</option><option>E</option><option>F</option>
+                <option>G</option><option>A</option><option>B</option>
+              </select>
+              <select id="editAlter" aria-label="升降号">
+                <option value="-2">♭♭</option><option value="-1">♭</option>
+                <option value="0" selected>♮</option>
+                <option value="1">♯</option><option value="2">♯♯</option>
+              </select>
+              <input id="editOctave" type="number" value="4" min="0" max="9" aria-label="八度" />
+              <span class="pitch-preview" id="editPitchPreview">C4</span>
+            </div>
+            <div class="edit-status" id="editStatus" role="status" hidden></div>
+            <div class="edit-groups" id="editGroups"></div>
+            <div class="editor-actions">
+              <label class="field">
+                <span>保存格式</span>
+                <select id="saveFormat">
+                  <option value="source">保持原格式</option>
+                  <option value="xml">MusicXML (.xml)</option>
+                  <option value="mxl">压缩 MusicXML (.mxl)</option>
+                  <option value="abc">ABC (.abc)</option>
+                </select>
+              </label>
+              <span class="edit-dirty" id="editDirty" hidden>有修改</span>
+              <button class="secondary-btn save-btn" id="saveBtn" type="button" disabled>导出修改后的乐谱</button>
+            </div>
+          </section>
+        </details>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

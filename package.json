@@ -1,0 +1,31 @@
+{
+  "name": "midiconverter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "client": "electron .",
+    "client:dev": "ELECTRON_DEV_URL=http://127.0.0.1:7001 electron .",
+    "mcp": "node mcp/server.mjs",
+    "mcp:test": "node --test mcp/test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.5.0",
+    "@tonejs/midi": "^2.0.28",
+    "musicxml-io": "0.14.0",
+    "tone": "15.1.22",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "electron": "^45.6.1",
+    "esbuild": "^0.28.2",
+    "typescript": "5.9.3",
+    "vite": "8.4.2"
+  }
+}
