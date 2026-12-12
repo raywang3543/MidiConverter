@@ -62,6 +62,13 @@ main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 }
 .source-area.dragover .file-bar { outline: 2px dashed var(--accent); outline-offset: 5px; }
 
+.score-links {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px;
+  margin-top: 12px; color: var(--text-dim); font-size: 13px;
+}
+.score-links a { color: var(--accent); padding-block: 3px; text-underline-offset: 3px; }
+.score-links a:hover { color: var(--accent-hover); }
+
 .file-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   min-height: 48px; border-radius: inherit;
