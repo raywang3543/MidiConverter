@@ -22,21 +22,21 @@ if command -v curl >/dev/null &&
   exit 0
 fi
 
-if ! command -v node >/dev/null || ! command -v npm >/dev/null; then
-  printf '启动网页服务需要 Node.js 20.19+ 或 22.12+ 和 npm。\n' >&2
+if ! command -v node >/dev/null || ! command -v pnpm >/dev/null; then
+  printf '启动网页服务需要 Node.js 20.19+ 或 22.12+ 和 pnpm。\n' >&2
   exit 1
 fi
 
-if [[ ! -x node_modules/.bin/vite ]]; then
-  npm ci
+if [[ ! -f node_modules/.modules.yaml || ! -x node_modules/.bin/vite ]]; then
+  pnpm install --frozen-lockfile --prod=false
 fi
 
 if [[ ! -f dist/index.html ]]; then
   printf '未找到 dist/，正在构建…\n'
-  npm run build
-elif [[ -n "$(find src index.html vite.config.ts -newer dist/index.html -print -quit 2>/dev/null)" ]]; then
+  pnpm run build
+elif [[ -n "$(find src index.html vite.config.ts pnpm-lock.yaml -newer dist/index.html -print -quit 2>/dev/null)" ]]; then
   printf '源码比 dist/ 新，正在重新构建…\n'
-  npm run build
+  pnpm run build
 fi
 
 printf '正在启动乐谱转换服务：%s\n' "$url"
