@@ -10,7 +10,7 @@ exit /b 0
 
 :start
 pushd "%~dp0" || exit /b 1
-if not exist "node_modules\.modules.yaml" goto install
+if not exist "node_modules\electron\shared-runtime.cjs" goto install
 if not exist "node_modules\.bin\electron.cmd" goto install
 if exist "node_modules\.bin\vite.cmd" goto launch
 :install

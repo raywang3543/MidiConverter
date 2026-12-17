@@ -13,7 +13,7 @@ if ! command -v node >/dev/null || ! command -v pnpm >/dev/null; then
   exit 1
 fi
 
-if [[ ! -f node_modules/.modules.yaml || ! -x node_modules/.bin/electron || ! -x node_modules/.bin/vite ]]; then
+if [[ ! -f node_modules/electron/shared-runtime.cjs || ! -x node_modules/.bin/electron || ! -x node_modules/.bin/vite ]]; then
   pnpm install --frozen-lockfile --prod=false
 fi
 

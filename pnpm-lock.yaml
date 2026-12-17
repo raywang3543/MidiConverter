@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  electron@45.6.1:
+    hash: c50771873a1a9ed38bc5a84e0716dee7d969899cf5c5709b79c332ce40b41c61
+    path: patches/electron.patch
+
 importers:
 
   .:
@@ -32,7 +37,7 @@ importers:
         version: 2.5.0
       electron:
         specifier: 45.6.1
-        version: 45.6.1
+        version: 45.6.1(patch_hash=c50771873a1a9ed38bc5a84e0716dee7d969899cf5c5709b79c332ce40b41c61)
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
@@ -862,7 +867,7 @@ snapshots:
 
   detect-libc@2.1.2: {}
 
-  electron@45.6.1:
+  electron@45.6.1(patch_hash=c50771873a1a9ed38bc5a84e0716dee7d969899cf5c5709b79c332ce40b41c61):
     dependencies:
       '@electron-internal/extract-zip': 1.0.11
       '@electron/get': 5.1.0
