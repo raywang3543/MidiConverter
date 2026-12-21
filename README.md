@@ -1,18 +1,20 @@
 # MidiConverter
 
-乐谱转换工具，提供网页、Electron 桌面客户端和 MCP 服务。单独克隆本仓库即可运行。
+[简体中文](README.zh-CN.md)
 
-建议使用 Node.js 24 和 pnpm 10.30.1。在仓库根目录执行 `pnpm install --frozen-lockfile`。如果先前用 npm 安装过依赖，建议先移走旧的 `node_modules`。
+A score converter with web, Electron desktop and MCP interfaces. A standalone clone is sufficient.
 
-| 入口 | macOS / Linux | Windows |
+Use Node.js 24 and pnpm 10.30.1 where possible. Run `pnpm install --frozen-lockfile` in the repository root. If you previously used npm, move the old `node_modules` aside first.
+
+| Entry point | macOS / Linux | Windows |
 | --- | --- | --- |
-| 网页预览 | `./start-service.sh` | `start-service.bat` |
-| 桌面客户端 | `./start-client.sh` | `start-client.bat` |
+| Web preview | `./start-service.sh` | `start-service.bat` |
+| Desktop client | `./start-client.sh` | `start-client.bat` |
 
-也可使用 `pnpm run client` 启动桌面端。独立克隆时，首次启动会把 Electron 安装到仓库的 `.electron/<版本>/<平台>-<架构>/`。作为 SakuraGame 子模块时，六个工具共用 `ThirdParty/.electron/`。更新后请运行 `pnpm install --frozen-lockfile`，以应用锁文件指定的 Electron 补丁。
+You can also launch desktop with `pnpm run client`. In a standalone clone, first launch installs Electron under `.electron/<version>/<platform>-<arch>/`. As SakuraGame submodules, the six tools share `ThirdParty/.electron/`. After updates run `pnpm install --frozen-lockfile` to apply the Electron patch pinned by the lockfile.
 
-启动脚本会按需安装依赖和构建网页。预览默认使用 [127.0.0.1:7002](http://127.0.0.1:7002/)。桌面客户端直接加载本地构建产物。
+Launchers install dependencies and build the web app as needed. Preview defaults to [127.0.0.1:7002](http://127.0.0.1:7002/). The desktop client loads local build output directly.
 
-- 开发时运行 `pnpm run dev`，打开 [127.0.0.1:7001](http://127.0.0.1:7001/)。
-- 运行 `pnpm run build` 检查类型并生成 `dist/`。
-- 运行 `pnpm run mcp:test` 验证 MCP。配置 MCP 客户端时用 `node` 启动 `mcp/server.mjs` 的绝对路径，使用标准输入输出通信。
+- For development run `pnpm run dev` and open [127.0.0.1:7001](http://127.0.0.1:7001/).
+- Run `pnpm run build` to check types and generate `dist/`.
+- Run `pnpm run mcp:test` to verify MCP. Configure your client to run `node` with the absolute path to `mcp/server.mjs` over stdio.
